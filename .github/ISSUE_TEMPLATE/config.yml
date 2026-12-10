@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 Documentation
+    url: https://docs.kubeorch.dev
+    about: Setup guides, concepts, and API reference.
+  - name: ❄️ Point Blank Winter of Code 2026 (proposal)
+    url: https://github.com/KubeOrch/community/tree/main/pbwoc/2026
+    about: KubeOrch's proposed PBWoC 2026 project ideas.
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/KubeOrch/.github/blob/main/SECURITY.md
+    about: Please do not open public issues for security problems.
