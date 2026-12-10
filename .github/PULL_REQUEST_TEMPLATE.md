@@ -23,6 +23,10 @@ Approvers are expected to review this list.
 - [ ] Testing: New code requires new unit tests. New features and bug fixes require at least one e2e test
 - [ ] Documentation: A user-guide update was considered and is present (link) or not required. You want a user-guide update if it's a user facing feature / API change.
 - [ ] Community: Announcement to the community was considered
+- [ ] AI usage: If an AI tool wrote a significant part of this PR, I disclosed it below and I can explain every change ([AI Usage Policy](https://github.com/KubeOrch/.github/blob/main/AI_POLICY.md))
+
+**AI usage** *(optional; describe briefly if applicable)*:
+
 
 **Release note**:
 <!--  Write your release note:
