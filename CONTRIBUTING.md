@@ -1,150 +1,131 @@
 # Contributing to KubeOrch
 
-Welcome to KubeOrch! We're excited that you're interested in contributing to our visual Kubernetes workflow orchestrator. This guide will help you get started with contributing to the project.
+Welcome! KubeOrch is a canvas-first workspace for designing, validating, and
+operating applications on Kubernetes. This guide applies to every repository
+in the [KubeOrch organization](https://github.com/KubeOrch) unless a
+repository has its own `CONTRIBUTING.md`.
 
-## Our Mission
+> **Interested in Point Blank Winter of Code 2026?** KubeOrch has proposed
+> projects for PBWoC 2026; see the
+> [proposal](https://github.com/KubeOrch/community/tree/main/pbwoc/2026).
+> Everything below applies either way.
 
-KubeOrch aims to provide a drag-and-drop deployment platform for Kubernetes, making container orchestration accessible to developers of all skill levels while providing cost optimization and alerting features for companies using their own infrastructure.
+## Repositories
 
-## How to Contribute
+| Repo | What it is | Stack |
+|---|---|---|
+| [core](https://github.com/KubeOrch/core) | API server, validation, templates, cluster access | Go 1.25, Gin, MongoDB |
+| [ui](https://github.com/KubeOrch/ui) | Canvas and dashboard | Next.js, React, TypeScript, ReactFlow |
+| [cli](https://github.com/KubeOrch/cli) | `orchcli`: local runtime and developer CLI | Go 1.25, Cobra |
+| [docs](https://github.com/KubeOrch/docs) | [docs.kubeorch.dev](https://docs.kubeorch.dev) | Astro, Starlight |
+| [community](https://github.com/KubeOrch/community) | Roadmap, governance, proposals, mentorship programs | Markdown |
 
-### Our Workflow
+## Set up your environment
 
-Contributing to KubeOrch should be as simple as possible. Have a question? Want to discuss something? Want to contribute something? Just open an Issue or a Pull Request.
+Prerequisites:
 
-If you spot a bug or want to change something straightforward, go ahead and open an Issue and/or a Pull Request with your changes.
+- Go **1.25+** (core, cli)
+- Node.js **22.19+** and npm (ui, docs)
+- Docker with Docker Compose
+- Optional for cluster work: [kind](https://kind.sigs.k8s.io/) or minikube
 
-For larger changes that require more planning and discussion, we encourage opening an Issue first to discuss the proposed changes. Examples of these types of changes include:
-- New UI components or workflows
-- Architectural changes to the drag-and-drop interface
-- Backend API modifications
-- New cloud provider integrations
-- Changes to the deployment pipeline
+The fastest path for core and ui uses `orchcli`
+([install instructions](https://github.com/KubeOrch/cli#installation)):
 
-### Getting Started
+```bash
+# Clone core and ui (or point at existing checkouts with --ui-path/--core-path)
+orchcli init --fork-ui --fork-core
 
-To make yourself comfortable with the codebase, look for Issues marked with labels like `good-first-issue`, `help-wanted`, or `bug`. Any help is highly appreciated.
+# Start MongoDB in Docker
+orchcli start -d
 
-Our project consists of three main components:
-1. **Frontend**: Drag-and-drop UI for creating Kubernetes configurations
-2. **Backend**: API server handling deployments and integrations
-3. **Integration Layer**: Kubernetes cluster management and deployment orchestration
+# Terminal 1: Core API (http://localhost:3000/v1/api)
+cd core && cp config.yaml.example config.yaml && go run .
 
-### Development Approach
-
-We follow a feature-based development approach rather than component-based to minimize integration challenges.
-
-## Technical Guidelines
-
-### Architecture Overview
-
-KubeOrch is designed as a self-deployable application to mitigate security risks and reduce infrastructure costs. The platform includes:
-- Docker Compose packaging for easy deployment
-- Self-hosted database for user configurations and deployment states
-- IAM roles integration for secure cloud access
-- Nixpacks integration for automatic containerization
-
-### Testing
-
-Untested features do not exist. When contributing, please ensure:
-- Unit tests cover your code changes
-- Integration tests validate end-to-end workflows
-- UI changes include appropriate testing for drag-and-drop functionality
-- All tests can be run locally without CI dependency
-
-### Code Quality Standards
-
-- Follow Go best practices for backend development
-- Use modern React patterns for frontend development
-- Implement proper error handling and logging
-- Ensure responsive design for the drag-and-drop interface
-- Write clear, self-documenting code
-
-## Pull Request Process
-
-### Before You Submit
-
-1. **Open an Issue** for discussion if your change is significant
-2. **Test your changes** thoroughly, including edge cases
-3. **Follow our coding standards** and architectural patterns
-4. **Update documentation** if your changes affect user workflows
-
-### Pull Request Guidelines
-
-- Create descriptive commit messages
-- Keep Pull Requests focused on a single feature or fix
-- Include tests for new functionality
-- Update relevant documentation
-- Be responsive to feedback during code review
-
-### Draft Pull Requests
-
-Consider opening your Pull Request as a draft if:
-- You want to initiate early discussion
-- The changes are not complete
-- You're exploring a new feature direction
-
-Draft PRs help save CI resources and signal to reviewers that the code isn't ready for final review.
-
-### Automated Testing
-
-Automated testing will be triggered on Pull Requests from organization members. New contributors may need approval before automated tests run.
-
-## Developer Certificate of Origin (DCO)
-
-We require every contributor to certify that they are legally permitted to contribute to our project. Please sign your commits by adding `--signoff` to your git command line.
-
-Your commit message should contain:
-```
-Signed-off-by: Your Name <your.email@example.com>
+# Terminal 2: UI (http://localhost:3001)
+cd ui && npm install && npm run dev
 ```
 
-## Getting Help
+Per-repository checks you should run before opening a PR:
 
-### Code Reviews
+| Repo | Checks |
+|---|---|
+| core | `make lint` and `make test` |
+| cli | `go vet ./...` and `go test ./...` |
+| ui | `npm run lint` and `npx vitest run` |
+| docs | `npm run build` |
 
-Maintainers will review your code and provide productive feedback. If you feel blocked or your Pull Request needs attention:
-- Comment on your Issue or Pull Request
-- Reach out to maintainers directly
-- Join our community discussions
+If setup fails, open an issue (or comment on the one you're working on) with
+the exact command and error output. Setup problems are bugs too.
 
-### Becoming a Member
+## Find something to work on
 
-Contributors who frequently contribute to the project may ask to join the KubeOrch organization. Active contributors who demonstrate:
-- Consistent, quality contributions
-- Understanding of project goals and architecture  
-- Collaborative approach to development
-- Commitment to our Code of Conduct
+- **`good first issue`** marks small, well-scoped tasks for newcomers.
+- **`help wanted`** marks tasks where maintainers would welcome help.
+- **`pbwoc`** marks issues that are open to Point Blank Winter of Code
+  contributors. It is a scope marker only and carries no points or rewards.
+- **`size/xs` … `size/xl`** is a rough effort estimate, not a score.
 
-are welcome to apply for membership.
+Issues labelled `sprint/current`, `priority/critical`, or `area/security` are
+usually already being handled by maintainers; ask before starting on them.
 
-## Development Environment Setup
+## Claim an issue
 
-### Prerequisites
-- Go 1.22+ (for backend and CLI development)
-- Node.js 20+ (for frontend development)
-- Docker and Docker Compose
-- Kubernetes cluster access (minikube/kind for local development)
-- Git
+1. Read the issue and make sure you understand the acceptance criteria. Ask
+   questions on the issue if anything is unclear.
+2. Comment `/assign` to assign yourself. You can hold **one open assignment
+   per repository** at a time. Comment `/unassign` if you can't continue.
+3. You don't need to be assigned to explore or prototype, but if someone else
+   already has an open PR for the issue, talk to them on the issue first.
+4. If an assigned issue sees no activity for 7 days, maintainers may
+   unassign it so someone else can pick it up.
 
-### Local Development
-Our self-deployable architecture means you can run the entire stack locally using Docker Compose, including:
-- Frontend application
-- Backend API server
-- Database
-- Local Kubernetes integration
+Other bot commands: `/help` adds `help wanted`, `/cc @user` mentions someone.
+`/close`, `/reopen`, `/label`, and assigning other people are maintainer-only.
 
-## Community
+## Make your change
 
-We are building KubeOrch to be a community-driven project that makes Kubernetes accessible to everyone. Whether you're interested in:
-- Frontend development (React, TypeScript, drag-and-drop interfaces)
-- Backend development (Go, Kubernetes APIs, cloud integrations)
-- DevOps and infrastructure (Kubernetes, CI/CD, deployment automation)
-- Documentation and user experience
-- Community building and advocacy
+- Keep each PR focused on one issue. Small PRs get reviewed faster.
+- Add or update tests. Untested features do not exist.
+- Update docs when you change behavior users can see.
+- Follow the existing code style; run the linters listed above.
+- Use [conventional commit](https://www.conventionalcommits.org/) messages,
+  for example `fix(validator): reject empty container image`.
+- Sign off your commits (`git commit -s`) to certify the
+  [Developer Certificate of Origin](https://developercertificate.org/):
+  `Signed-off-by: Your Name <your.email@example.com>`.
 
-Your contributions are welcome and valued!
+## Open a pull request
 
----
+- Link the issue with `Fixes #123` in the PR description.
+- Fill in the PR template, including the AI-usage checkbox.
+- Open it as a draft if you want early feedback.
+- CI for first-time contributors may need a maintainer's approval to run.
 
-Thank you for contributing to KubeOrch! Together, we're making Kubernetes deployment beautiful and accessible.
+Maintainers aim to give a first response on issues and PRs within **three
+working days**. If you haven't heard back after that, a single polite
+follow-up comment on the PR is welcome. Please don't send direct messages
+unless a maintainer asks you to.
+
+## AI usage
+
+AI tools are allowed, but you are the author of everything you submit. Read
+the [AI Usage Policy](AI_POLICY.md) before opening your first PR.
+
+## Code of Conduct
+
+All contributors must follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+Report concerns to maintainers@kubeorch.dev.
+
+## Security
+
+Do not open public issues for vulnerabilities. Follow [SECURITY.md](SECURITY.md).
+
+## Becoming a member
+
+Contributors who make consistent, high-quality contributions, understand the
+project's goals, and work well with others may be invited to join the
+organization. See the
+[contributor ladder](https://github.com/KubeOrch/community/blob/main/CONTRIBUTOR_LADDER.md).
+
+Thank you for contributing to KubeOrch!
