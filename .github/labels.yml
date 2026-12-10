@@ -206,7 +206,7 @@
 
 - name: pbwoc
   color: '#1d76db'
-  description: Open for Point Blank Winter of Code 2026 contributors. Scope marker only; carries no points or rewards.
+  description: Open to PBWoC 2026 contributors. Scope marker only; no points or rewards.
 
 - name: documentation
   color: '#0075ca'
