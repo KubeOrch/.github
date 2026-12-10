@@ -199,3 +199,19 @@
 - name: demo-ready
   color: '#28a745'
   description: Ready for demonstration or presentation
+
+- name: needs-triage
+  color: '#d73a4a'
+  description: Needs triage by a maintainer
+
+- name: pbwoc
+  color: '#1d76db'
+  description: Open for Point Blank Winter of Code 2026 contributors. Scope marker only; carries no points or rewards.
+
+- name: documentation
+  color: '#0075ca'
+  description: Improvements or additions to documentation
+
+- name: must-fix-for-cncf
+  color: '#d93f0b'
+  description: Required for CNCF Sandbox submission

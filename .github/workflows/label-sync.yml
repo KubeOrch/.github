@@ -30,6 +30,7 @@ jobs:
             KubeOrch/core
             KubeOrch/ui
             KubeOrch/cli
+            KubeOrch/docs
           
           # Optional: Clean other labels not defined in the config file
           clean-labels: true
