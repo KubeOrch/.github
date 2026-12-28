@@ -5,9 +5,9 @@ operating applications on Kubernetes. This guide applies to every repository
 in the [KubeOrch organization](https://github.com/KubeOrch) unless a
 repository has its own `CONTRIBUTING.md`.
 
-> **Interested in Point Blank Winter of Code 2026?** KubeOrch has proposed
-> projects for PBWoC 2026; see the
-> [proposal](https://github.com/KubeOrch/community/tree/main/pbwoc/2026).
+> **Interested in Point Blank Winter of Code 2026?** KubeOrch is
+> taking part in PBWoC 2026; see the
+> [project ideas and key dates](https://github.com/KubeOrch/community/tree/main/pbwoc/2026).
 > Everything below applies either way.
 
 ## Repositories
